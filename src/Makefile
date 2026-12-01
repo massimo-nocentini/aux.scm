@@ -3,7 +3,7 @@ CSI=csi
 CSC=csc
 
 .PHONY: echo clean test test-microkanren test-microkanren-show test-microkanren-arith \
-        test-microkanren-date test-microkanren-lambda test-microkanren-with-lambda test-anthropic test-anthropic-live test-simdutf test-cml test-on-scheme test-lua test-learning-matchable test-hakaru10-long test-hansei-long bench-hakaru10 install format simdjson-fetch simdutf-fetch \
+        test-microkanren-date test-microkanren-lambda test-microkanren-p99 test-microkanren-with-lambda test-anthropic test-anthropic-live test-simdutf test-cml test-on-scheme test-lua test-learning-matchable test-hakaru10-long test-hansei-long bench-hakaru10 install format simdjson-fetch simdutf-fetch \
         timsort-fetch foreigns-fetch json-bench bitcoin-colors test-pie test-j-bob \
         test-land-of-lisp test-search serve-dice-of-doom wasm-package
 
@@ -53,6 +53,7 @@ test:
 	cd test && ${CSI} -s microkanren-extension.scm
 	cd test && ${CSI} -s microkanren-lambda.scm
 	cd test && ${CSI} -s microkanren-lambda-limits.scm
+	cd test && ${CSI} -s microkanren-p99.scm
 	cd test && for t in microkanren microkanren-aggregation microkanren-untagged microkanren-show microkanren-arith microkanren-date; do ${CSI} -R aux.kanren.lambda -s $$t.scm || exit 1; done
 	cd test && ${CSI} -s anthropic.scm
 	cd test && ${CSI} -s simdutf.scm
@@ -141,6 +142,9 @@ test-microkanren-lambda:
 # micro's own suites again, with (aux kanren lambda) loaded, so that its extension is registered.
 test-microkanren-with-lambda:
 	cd test && for t in microkanren microkanren-aggregation microkanren-untagged microkanren-show microkanren-arith microkanren-date; do ${CSI} -R aux.kanren.lambda -s $$t.scm || exit 1; done
+
+test-microkanren-p99:
+	cd test && ${CSI} -s microkanren-p99.scm
 
 test-microkanren-show:
 	cd test && ${CSI} -s microkanren-show.scm
